@@ -19,11 +19,7 @@ export function Section({
     <section
       id={id}
       data-section={id}
-      className={cn(
-        "relative w-full",
-        full ? "min-h-screen" : "py-28 md:py-36",
-        className,
-      )}
+      className={cn("relative w-full", full ? "min-h-screen" : "py-28 md:py-36", className)}
     >
       <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-10">
         {eyebrow ? (
@@ -53,8 +49,7 @@ export function SectionHeading({
       <div className="max-w-3xl">
         <div className="mono mb-3 text-xs text-muted-foreground">{index}</div>
         <h2 className="text-balance font-serif text-4xl leading-[1.05] md:text-6xl">
-          {title}{" "}
-          {italic ? <span className="serif-italic text-thread">{italic}</span> : null}
+          {title} {italic ? <span className="serif-italic text-thread">{italic}</span> : null}
         </h2>
       </div>
       {caption ? (
@@ -66,11 +61,7 @@ export function SectionHeading({
   );
 }
 
-export function HairlineCard({
-  children,
-  className,
-  ...props
-}: HTMLAttributes<HTMLDivElement>) {
+export function HairlineCard({ children, className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(

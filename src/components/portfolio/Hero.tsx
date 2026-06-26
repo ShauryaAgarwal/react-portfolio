@@ -55,15 +55,13 @@ export function Hero() {
 
           {/* Name — primary, fancy, animated gold-luminous gradient */}
           <h1 className="text-balance font-serif leading-[0.88] tracking-tight text-7xl md:text-[9rem] lg:text-[11rem]">
-            <span className="serif-italic text-gradient-thread">
-              Shaurya Agarwal
-            </span>
+            <span className="serif-italic text-gradient-thread">Shaurya Agarwal</span>
           </h1>
 
           {/* Tagline — secondary, flat gold thread */}
           <p className="mt-6 font-serif leading-[1.05] tracking-tight text-foreground/90 text-3xl md:text-5xl lg:text-6xl">
-            Engineering <span className="serif-italic text-thread">at the seam</span>{" "}
-            of systems &amp; minds.
+            Engineering <span className="serif-italic text-thread">at the seam</span> of systems
+            &amp; minds.
           </p>
 
           <div className="mt-10 flex items-center gap-4">
@@ -85,18 +83,16 @@ export function Hero() {
           </div>
 
           <p className="mt-8 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
-            Full-time software engineer across AI, data, security, and full-stack.
-            CS grad student at Georgia Tech focused on machine learning, computer
-            vision, intelligence, and devices. This page is the long answer to
+            Full-time software engineer across AI, data, security, and full-stack. CS grad student
+            at Georgia Tech focused on machine learning, computer vision, intelligence, and devices.
+            This page is the long answer to
             <span className="serif-italic text-foreground"> who I am</span>.
           </p>
         </motion.div>
       </div>
 
       <motion.button
-        onClick={() =>
-          document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })
-        }
+        onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 0.8 }}

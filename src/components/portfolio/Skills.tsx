@@ -120,7 +120,7 @@ const POS: Record<string, { x: number; y: number }> = (() => {
   const order = ["ai", "data", "stack", "devices", "sec"];
   const out: Record<string, { x: number; y: number }> = {};
   order.forEach((k, i) => {
-    const angle = (-Math.PI / 2) + (i * (2 * Math.PI)) / order.length;
+    const angle = -Math.PI / 2 + (i * (2 * Math.PI)) / order.length;
     out[k] = {
       x: CENTER.x + RADIUS * Math.cos(angle),
       y: CENTER.y + RADIUS * Math.sin(angle),
@@ -172,11 +172,7 @@ export function Skills() {
               <rect width="600" height="600" fill="url(#grid)" />
             </svg>
 
-            <svg
-              viewBox="0 0 600 600"
-              className="absolute inset-0 h-full w-full"
-              aria-hidden
-            >
+            <svg viewBox="0 0 600 600" className="absolute inset-0 h-full w-full" aria-hidden>
               {CLUSTERS.map((c) => {
                 const p = POS[c.key];
                 const isActive = active === c.key;
@@ -214,13 +210,10 @@ export function Skills() {
                   className="flex h-16 w-16 items-center justify-center rounded-full border-2 bg-background/80 backdrop-blur"
                   style={{
                     borderColor: "var(--thread)",
-                    boxShadow:
-                      "0 0 28px var(--thread-soft), inset 0 0 12px var(--thread-soft)",
+                    boxShadow: "0 0 28px var(--thread-soft), inset 0 0 12px var(--thread-soft)",
                   }}
                 >
-                  <span className="font-serif text-2xl italic text-gradient-thread">
-                    SA
-                  </span>
+                  <span className="font-serif text-2xl italic text-gradient-thread">SA</span>
                 </div>
                 <div className="mono absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap text-center text-[9px] uppercase tracking-[0.35em] text-thread">
                   Engineer
@@ -302,10 +295,7 @@ export function Skills() {
                               isActive ? "border-thread/40" : "border-border/60",
                             )}
                           >
-                            <Icon
-                              className="h-3 w-3 shrink-0"
-                              style={{ color: c.color }}
-                            />
+                            <Icon className="h-3 w-3 shrink-0" style={{ color: c.color }} />
                             <span className="mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                               {s.name}
                             </span>
@@ -402,10 +392,7 @@ function ClusterNode({
         )}
       >
         {/* Orbiting ring — pauses in place on hover */}
-        <div
-          className="absolute inset-0 animate-orbit"
-          style={{ animationPlayState: playState }}
-        >
+        <div className="absolute inset-0 animate-orbit" style={{ animationPlayState: playState }}>
           {cluster.skills.map((s, i) => {
             const angle = (i / cluster.skills.length) * Math.PI * 2 - Math.PI / 2;
             const r = 54;
@@ -455,10 +442,7 @@ function ClusterNode({
             boxShadow: `0 0 ${active ? 28 : 14}px ${cluster.color}80`,
           }}
         >
-          <div
-            className="h-2 w-2 rounded-full"
-            style={{ backgroundColor: cluster.color }}
-          />
+          <div className="h-2 w-2 rounded-full" style={{ backgroundColor: cluster.color }} />
         </div>
       </div>
       {/* Category label — pushed ~15px below cluster to reduce overlap with orbiting icons */}

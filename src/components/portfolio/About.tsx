@@ -77,9 +77,7 @@ export function About() {
                     <dt className="mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                       {k}
                     </dt>
-                    <dd className="text-right text-[13px] text-foreground">
-                      {v}
-                    </dd>
+                    <dd className="text-right text-[13px] text-foreground">{v}</dd>
                   </div>
                 ))}
               </dl>
@@ -92,26 +90,22 @@ export function About() {
           <div className="space-y-7">
             <p className="text-balance font-serif text-3xl leading-[1.2] text-foreground md:text-[34px]">
               I build software that{" "}
-              <span className="serif-italic text-thread">
-                earns its complexity
-              </span>{" "}
-              — systems that respect the people who use them, the data they
-              hold, and the engineers who maintain them.
+              <span className="serif-italic text-thread">earns its complexity</span> — systems that
+              respect the people who use them, the data they hold, and the engineers who maintain
+              them.
             </p>
 
             <div className="space-y-5 text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">
               <p>
-                Day to day, I move across the stack: training and shipping
-                models, hardening services, designing data flows, and rebuilding
-                the UI layer when it gets in the way. The throughline is the
-                same — make complex systems feel obvious.
+                Day to day, I move across the stack: training and shipping models, hardening
+                services, designing data flows, and rebuilding the UI layer when it gets in the way.
+                The throughline is the same — make complex systems feel obvious.
               </p>
               <p>
                 Nights and weekends, I'm a CS grad student at{" "}
-                <span className="text-foreground">Georgia Tech</span> digging
-                into machine learning, computer vision, intelligence, and the
-                devices they run on — the seam where models meet the physical
-                world.
+                <span className="text-foreground">Georgia Tech</span> digging into machine learning,
+                computer vision, intelligence, and the devices they run on — the seam where models
+                meet the physical world.
               </p>
             </div>
 
@@ -155,9 +149,7 @@ export function About() {
                       <div className="font-serif text-sm leading-tight text-foreground">
                         {title}
                       </div>
-                      <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
-                        {body}
-                      </p>
+                      <p className="mt-1 text-[11px] leading-snug text-muted-foreground">{body}</p>
                     </div>
                   </li>
                 ))}

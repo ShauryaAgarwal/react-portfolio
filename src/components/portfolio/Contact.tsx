@@ -46,8 +46,8 @@ export function Contact() {
         <Reveal className="md:col-span-5">
           <div className="space-y-6">
             <p className="text-pretty text-lg leading-relaxed text-muted-foreground">
-              I read everything. Tell me what you're building, what you're stuck on,
-              or what you'd like to make true together.
+              I read everything. Tell me what you're building, what you're stuck on, or what you'd
+              like to make true together.
             </p>
             <div className="hairline rounded-xl bg-card/30 p-5">
               <div className="mono mb-2 text-[11px] uppercase tracking-[0.25em] text-thread">

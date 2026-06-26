@@ -46,20 +46,15 @@ export function LogoBadge({
       aria-label={label}
       title={label}
     >
-      <span
-        className="mono font-medium tracking-[0.1em]"
-        style={{ color: accent }}
-      >
+      <span className="mono font-medium tracking-[0.1em]" style={{ color: accent }}>
         {initials || "·"}
       </span>
       <span
         className="pointer-events-none absolute -inset-px rounded-full opacity-50"
         style={{
           background: `conic-gradient(from 140deg, transparent, ${accent}30, transparent 60%)`,
-          maskImage:
-            "radial-gradient(circle, transparent 58%, black 60%, black 100%)",
-          WebkitMaskImage:
-            "radial-gradient(circle, transparent 58%, black 60%, black 100%)",
+          maskImage: "radial-gradient(circle, transparent 58%, black 60%, black 100%)",
+          WebkitMaskImage: "radial-gradient(circle, transparent 58%, black 60%, black 100%)",
         }}
       />
     </div>

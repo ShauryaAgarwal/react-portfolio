@@ -14,9 +14,7 @@ export function SilkThread() {
 
   useEffect(() => {
     const build = () => {
-      const sections = Array.from(
-        document.querySelectorAll<HTMLElement>("[data-section]"),
-      );
+      const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-section]"));
       if (!sections.length) return;
       const total = document.documentElement.scrollHeight;
       setHeight(total);

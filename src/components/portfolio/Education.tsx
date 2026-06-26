@@ -19,17 +19,9 @@ const MS_FACTS: Array<[string, string]> = [
   ["Track", "ML · CV · Intelligence"],
 ];
 
-const HONORS = [
-  "Dean's List",
-  "Research Award",
-  "Hackathon — 1st place",
-];
+const HONORS = ["Dean's List", "Research Award", "Hackathon — 1st place"];
 
-const ACTIVITIES = [
-  "CV research reading group",
-  "ML systems study circle",
-  "Hackathon mentor",
-];
+const ACTIVITIES = ["CV research reading group", "ML systems study circle", "Hackathon mentor"];
 
 export function Education() {
   return (
@@ -52,9 +44,7 @@ export function Education() {
                   <div className="mono mb-2 text-[11px] uppercase tracking-[0.25em] text-thread">
                     Master of Science
                   </div>
-                  <h3 className="font-serif text-3xl md:text-4xl">
-                    Computer Science
-                  </h3>
+                  <h3 className="font-serif text-3xl md:text-4xl">Computer Science</h3>
                   <div className="mt-2 text-base text-muted-foreground">
                     Georgia Institute of Technology
                   </div>
@@ -66,8 +56,8 @@ export function Education() {
             </div>
 
             <p className="text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">
-              Specializing in machine learning, computer vision, intelligence, and
-              devices — the seam where models meet the physical world.
+              Specializing in machine learning, computer vision, intelligence, and devices — the
+              seam where models meet the physical world.
             </p>
 
             <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-y border-border/60 py-4">
@@ -76,9 +66,7 @@ export function Education() {
                   <dt className="mono text-[9px] uppercase tracking-[0.25em] text-muted-foreground">
                     {k}
                   </dt>
-                  <dd className="mt-1 font-serif text-base text-foreground">
-                    {v}
-                  </dd>
+                  <dd className="mt-1 font-serif text-base text-foreground">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -107,9 +95,7 @@ export function Education() {
               <div className="flex items-start gap-3">
                 <LogoBadge label="Prior Institution" accent="var(--accent-violet)" size="lg" />
                 <div className="min-w-0">
-                  <div className="font-serif text-xl leading-tight">
-                    B.S. Computer Science
-                  </div>
+                  <div className="font-serif text-xl leading-tight">B.S. Computer Science</div>
                   <div className="mt-0.5 text-xs text-muted-foreground">
                     Prior Institution · Graduated with honors
                   </div>

@@ -44,8 +44,7 @@ const PROJECTS: Project[] = [
   {
     title: "Project Gamma",
     tag: "Fullstack",
-    blurb:
-      "A multi-tenant SaaS rebuild — design system, edge runtime, and end-to-end type safety.",
+    blurb: "A multi-tenant SaaS rebuild — design system, edge runtime, and end-to-end type safety.",
     stack: ["TanStack", "Postgres", "tRPC"],
     visuals: [projSaas1, projSaas2],
     accent: "var(--accent-violet)",
@@ -149,11 +148,7 @@ function ProjectCard({
       />
 
       {hasVisuals && (
-        <ProjectVisuals
-          visuals={project.visuals!}
-          accent={project.accent}
-          tall={hero}
-        />
+        <ProjectVisuals visuals={project.visuals!} accent={project.accent} tall={hero} />
       )}
 
       <div
@@ -179,12 +174,7 @@ function ProjectCard({
               aria-hidden
             />
           </div>
-          <h3
-            className={cn(
-              "font-serif leading-tight",
-              hero ? "text-3xl md:text-4xl" : "text-xl",
-            )}
-          >
+          <h3 className={cn("font-serif leading-tight", hero ? "text-3xl md:text-4xl" : "text-xl")}>
             {project.title}
           </h3>
           <p
@@ -249,9 +239,7 @@ function ProjectVisuals({
           aria-hidden
           className={cn(
             "absolute inset-0 h-full w-full object-cover transition-all duration-[1400ms] ease-out",
-            i === idx
-              ? "scale-100 opacity-100"
-              : "scale-105 opacity-0",
+            i === idx ? "scale-100 opacity-100" : "scale-105 opacity-0",
           )}
         />
       ))}

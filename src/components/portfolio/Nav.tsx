@@ -47,7 +47,9 @@ export function Nav() {
             className="mono group/dot cursor-pointer rounded-full px-3 py-1.5 text-[11px] uppercase tracking-[0.2em] text-foreground transition-all hover:text-thread"
             aria-label="Top"
           >
-            <span className="inline-block transition-transform duration-500 group-hover/dot:rotate-180">◆</span>
+            <span className="inline-block transition-transform duration-500 group-hover/dot:rotate-180">
+              ◆
+            </span>
           </button>
           <span className="mx-1 h-4 w-px bg-border" />
           {SECTIONS.slice(1).map((s) => (
@@ -100,9 +102,7 @@ export function Nav() {
                     onClick={() => go(s.id)}
                     className={cn(
                       "mono w-full rounded-lg px-3 py-3 text-left text-xs uppercase tracking-[0.2em]",
-                      active === s.id
-                        ? "bg-thread/10 text-thread"
-                        : "text-muted-foreground",
+                      active === s.id ? "bg-thread/10 text-thread" : "text-muted-foreground",
                     )}
                   >
                     {s.label}

@@ -30,9 +30,7 @@ export function Links() {
                 href={href}
                 className="group hairline flex items-center justify-between rounded-xl bg-background/40 p-4 transition-all hover:border-thread/40 hover:bg-thread/5"
               >
-                <span className="mono text-[11px] uppercase tracking-[0.2em]">
-                  {label}
-                </span>
+                <span className="mono text-[11px] uppercase tracking-[0.2em]">{label}</span>
                 <Icon className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-thread" />
               </a>
             ))}

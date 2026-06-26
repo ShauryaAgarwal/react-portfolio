@@ -73,10 +73,6 @@ export function Particles({ density = 60 }: { density?: number }) {
   }, [density]);
 
   return (
-    <canvas
-      ref={ref}
-      aria-hidden
-      className="pointer-events-none absolute inset-0 h-full w-full"
-    />
+    <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />
   );
 }
