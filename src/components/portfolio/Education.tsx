@@ -1,66 +1,89 @@
 import { Section, SectionHeading, Reveal, MonoTag, HairlineCard } from "./primitives";
 import { LogoBadge } from "./LogoBadge";
+import { Award, GraduationCap, Users } from "lucide-react";
+import georgiaTechLogo from "@/assets/georgia_institute_of_technology_logo.jpg";
+import southBrunswickLogo from "@/assets/south-brunswick-schools-logo.jpg";
 
 const COURSES = [
   "Machine Learning",
   "Computer Vision",
-  "Reinforcement Learning",
+  "Artificial Intelligence",
   "Deep Learning",
-  "Computational Perception",
-  "Mobile & Ubiquitous Computing",
-  "Information Security",
-  "AI Ethics",
+  "Reinforcement Learning",
+  "Natural Language Processing",
+  "Robotics",
+  "Data & Security",
 ];
 
 const MS_FACTS: Array<[string, string]> = [
-  ["GPA", "4.0 / 4.0"],
+  ["Program", "OMSCS"],
   ["Location", "Atlanta, GA"],
-  ["Expected", "2026"],
-  ["Track", "ML · CV · Intelligence"],
+  ["Expected", "May 2026"],
+  ["Track", "Machine Learning"],
 ];
 
-const HONORS = ["Dean's List", "Research Award", "Hackathon — 1st place"];
+const HONORS = ["Dean's List", "Honors Program"];
 
-const ACTIVITIES = ["CV research reading group", "ML systems study circle", "Hackathon mentor"];
+const ACTIVITIES = [
+  "The Agency - AI/ML",
+  "RoboJackets RoboNav",
+  "Web Dev Club",
+  "Symphonic Band",
+  "PianoForte Club",
+];
 
 export function Education() {
   return (
-    <Section id="education" eyebrow="02 · School">
+    <Section id="education" eyebrow="02 - School">
       <SectionHeading
-        index="// academic chapter"
+        index="// academic foundation"
         title="The classroom keeps me"
         italic="curious on purpose."
-        caption="Graduate study runs in parallel with full-time engineering."
+        caption="Georgia Tech anchors the CS foundation; OMSCS keeps the ML track moving alongside work."
       />
 
       <div className="grid gap-6 md:grid-cols-12 md:items-stretch">
-        {/* Master's — full height, primary card */}
         <Reveal className="md:col-span-7 md:flex">
-          <HairlineCard className="flex w-full flex-col p-8">
+          <HairlineCard className="relative flex w-full flex-col bg-card/50 p-8 transition-all hover:bg-card/70">
+            <span
+              className="pointer-events-none absolute inset-x-0 top-0 h-px"
+              style={{
+                background: "linear-gradient(90deg, transparent, var(--accent-teal), transparent)",
+              }}
+            />
             <div className="mb-6 flex items-start justify-between gap-4">
               <div className="flex items-start gap-4">
-                <LogoBadge label="Georgia Tech" accent="var(--accent-teal)" size="xl" />
+                <LogoBadge
+                  label="Georgia Tech"
+                  src={georgiaTechLogo}
+                  accent="var(--accent-teal)"
+                  size="xl"
+                />
                 <div>
                   <div className="mono mb-2 text-[11px] uppercase tracking-[0.25em] text-thread">
-                    Master of Science
+                    Online Master of Science
                   </div>
-                  <h3 className="font-serif text-3xl md:text-4xl">Computer Science</h3>
+                  <h3 className="font-serif text-3xl leading-tight md:text-4xl">
+                    Computer Science
+                  </h3>
                   <div className="mt-2 text-base text-muted-foreground">
-                    Georgia Institute of Technology
+                    Georgia Institute of Technology - OMSCS
                   </div>
                 </div>
               </div>
-              <div className="mono text-right text-[11px] uppercase tracking-[0.18em] text-thread">
+              <div className="mono inline-flex shrink-0 items-center gap-1.5 rounded-full border border-thread/40 bg-thread/5 px-2.5 py-1 text-right text-[10px] uppercase tracking-[0.18em] text-thread">
+                <span className="h-1.5 w-1.5 animate-thread-pulse rounded-full bg-thread" />
                 In progress
               </div>
             </div>
 
-            <p className="text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">
-              Specializing in machine learning, computer vision, intelligence, and devices — the
-              seam where models meet the physical world.
+            <p className="max-w-2xl text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">
+              Specializing in machine learning through OMSCS while continuing to connect graduate
+              coursework back to production systems: vision, language, robotics, and data/security
+              infrastructure.
             </p>
 
-            <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-y border-border/60 py-4">
+            <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-y border-border/60 py-4 sm:grid-cols-4">
               {MS_FACTS.map(([k, v]) => (
                 <div key={k} className="flex flex-col">
                   <dt className="mono text-[9px] uppercase tracking-[0.25em] text-muted-foreground">
@@ -84,58 +107,93 @@ export function Education() {
           </HairlineCard>
         </Reveal>
 
-        {/* Right column — three balanced cards stacked */}
         <Reveal className="md:col-span-5 md:flex" delay={0.1}>
           <div className="flex w-full flex-col gap-6">
-            {/* Bachelor of Science */}
-            <HairlineCard className="flex-1">
-              <div className="mono mb-3 text-[10px] uppercase tracking-[0.25em] text-thread">
+            <HairlineCard className="flex-[1.15]">
+              <div className="mono mb-3 text-[10px] uppercase tracking-[0.25em] text-[color:var(--accent-violet)]">
                 Bachelor of Science
               </div>
               <div className="flex items-start gap-3">
-                <LogoBadge label="Prior Institution" accent="var(--accent-violet)" size="lg" />
-                <div className="min-w-0">
-                  <div className="font-serif text-xl leading-tight">B.S. Computer Science</div>
-                  <div className="mt-0.5 text-xs text-muted-foreground">
-                    Prior Institution · Graduated with honors
+                <LogoBadge
+                  label="Georgia Tech"
+                  src={georgiaTechLogo}
+                  accent="var(--accent-violet)"
+                  size="lg"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="font-serif text-xl leading-tight">
+                    B.S. Computer Science, Intelligence &amp; Devices
                   </div>
-                  <div className="mono mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                    <span>GPA 3.9</span>
-                    <span className="text-thread/60">·</span>
-                    <span>2018 — 2022</span>
+                  <div className="mt-0.5 text-xs text-muted-foreground">
+                    Georgia Institute of Technology - May 2025
+                  </div>
+                  <div className="mono mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                    <span>GPA 3.7</span>
+                    <span className="text-muted-foreground/60">/</span>
+                    <span>Dean's List</span>
+                    <span className="text-muted-foreground/60">/</span>
+                    <span>Honors Program</span>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-4 flex items-center gap-2 border-t border-border/50 pt-3">
+                <Award className="h-3.5 w-3.5 text-thread" />
+                <span className="mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                  {HONORS.join(" / ")}
+                </span>
+              </div>
+            </HairlineCard>
+
+            <HairlineCard className="flex-1">
+              <div className="mb-3 flex items-center gap-2">
+                <GraduationCap className="h-3.5 w-3.5 text-thread" />
+                <div className="mono text-[10px] uppercase tracking-[0.25em] text-thread">
+                  High School
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <LogoBadge
+                  label="South Brunswick High School"
+                  src={southBrunswickLogo}
+                  accent="var(--thread)"
+                  size="lg"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="font-serif text-lg leading-tight">
+                    South Brunswick High School
+                  </div>
+                  <div className="mono mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                    Monmouth Junction, NJ
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    <MonoTag>2018 - 2022</MonoTag>
+                    <MonoTag>College prep</MonoTag>
                   </div>
                 </div>
               </div>
             </HairlineCard>
 
-            {/* Honors */}
             <HairlineCard className="flex-1">
-              <div className="mono mb-3 text-[10px] uppercase tracking-[0.25em] text-thread">
-                Honors
+              <div className="mb-3 flex items-center gap-2">
+                <Users className="h-3.5 w-3.5 text-[color:var(--accent-sage)]" />
+                <div className="mono text-[10px] uppercase tracking-[0.25em] text-[color:var(--accent-sage)]">
+                  Campus &amp; Creative Life
+                </div>
               </div>
-              <ul className="space-y-2 text-sm">
-                {HONORS.map((h) => (
-                  <li key={h} className="flex items-center gap-3">
-                    <span className="h-px w-4 bg-thread" />
-                    {h}
-                  </li>
+              <div className="flex flex-wrap gap-1.5">
+                {ACTIVITIES.map((activity) => (
+                  <span
+                    key={activity}
+                    className="mono rounded-full border border-border/70 bg-background/35 px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-muted-foreground"
+                  >
+                    {activity}
+                  </span>
                 ))}
-              </ul>
-            </HairlineCard>
-
-            {/* Activities */}
-            <HairlineCard className="flex-1">
-              <div className="mono mb-3 text-[10px] uppercase tracking-[0.25em] text-thread">
-                Activities
               </div>
-              <ul className="space-y-2 text-sm">
-                {ACTIVITIES.map((a) => (
-                  <li key={a} className="flex items-center gap-3 text-muted-foreground">
-                    <span className="h-1 w-1 rounded-full bg-thread/70" />
-                    <span className="text-foreground/90">{a}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                A mix of technical clubs, robotics, web work, and music: useful context without
+                turning the card into a second resume.
+              </p>
             </HairlineCard>
           </div>
         </Reveal>

@@ -7,14 +7,13 @@ import {
   Sparkles,
   Bot,
   Database,
-  GitBranch,
   Cloud,
   Server,
   ShieldCheck,
   Lock,
   KeyRound,
   Radar,
-  Bug,
+  Bell,
   Code2,
   Layers,
   Boxes,
@@ -44,73 +43,91 @@ const CLUSTERS: Cluster[] = [
   {
     key: "ai",
     name: "AI · ML · CV",
-    blurb: "Models, vision, intelligent systems.",
+    blurb: "Deep learning, vision, and LLM tooling.",
     color: "var(--accent-teal)",
     ring: "ring-[color:var(--accent-teal)]/40",
     skills: [
       { name: "PyTorch", icon: Brain },
-      { name: "Transformers", icon: Sparkles },
+      { name: "TensorFlow", icon: Sparkles },
       { name: "Computer Vision", icon: Eye },
-      { name: "ONNX / Edge", icon: Cpu },
-      { name: "Agents / RAG", icon: Bot },
+      { name: "HuggingFace / PEFT", icon: Bot },
+      { name: "LLMs / Prompt Eng", icon: Cpu },
     ],
   },
   {
     key: "data",
     name: "Data · Infra",
-    blurb: "Pipelines, warehouses, streaming.",
+    blurb: "Databases, queues, and pipelines.",
     color: "var(--thread)",
     ring: "ring-[color:var(--thread)]/40",
     skills: [
       { name: "Postgres", icon: Database },
-      { name: "Airflow / dbt", icon: GitBranch },
+      { name: "Redis", icon: Server },
       { name: "Kafka", icon: Layers },
-      { name: "ClickHouse", icon: Boxes },
-      { name: "Analytics", icon: LineChart },
+      { name: "DynamoDB / Mongo", icon: Boxes },
+      { name: "Athena / CloudWatch", icon: LineChart },
     ],
   },
   {
     key: "stack",
     name: "Fullstack · Cloud",
-    blurb: "Edge runtimes, types end-to-end.",
+    blurb: "Cloud-native apps, end-to-end.",
     color: "var(--accent-violet)",
     ring: "ring-[color:var(--accent-violet)]/40",
     skills: [
       { name: "TypeScript", icon: Code2 },
       { name: "React / TanStack", icon: Terminal },
       { name: "Node / Go / Rust", icon: Server },
-      { name: "AWS / K8s", icon: Cloud },
-      { name: "DevEx / CI", icon: Workflow },
+      { name: "AWS / Kubernetes", icon: Cloud },
+      { name: "Docker / CI-CD", icon: Workflow },
     ],
   },
   {
     key: "devices",
     name: "Devices · Proto",
-    blurb: "Embedded, sensors, hands-on hardware.",
+    blurb: "Optics, robotics, and applied hardware.",
     color: "var(--accent-sage)",
     ring: "ring-[color:var(--accent-sage)]/40",
     skills: [
-      { name: "Embedded / MCU", icon: CircuitBoard },
-      { name: "Mobile / iOS", icon: Smartphone },
-      { name: "Sensors / Camera", icon: Camera },
-      { name: "BLE / Wireless", icon: Wifi },
-      { name: "Prototyping", icon: Wrench },
+      { name: "Swift / iOS", icon: Smartphone },
+      { name: "Optics & Photonics", icon: Camera },
+      { name: "SLAM", icon: CircuitBoard },
+      { name: "CAD", icon: Wrench },
+      { name: "Sensor / CV Hardware", icon: Wifi },
     ],
   },
   {
     key: "sec",
     name: "Security",
-    blurb: "Detection, crypto, zero-trust.",
+    blurb: "CAV security, detection, and alerts.",
     color: "var(--accent-rose)",
     ring: "ring-[color:var(--accent-rose)]/40",
     skills: [
-      { name: "Threat Modeling", icon: Radar },
-      { name: "AppSec", icon: ShieldCheck },
-      { name: "Cryptography", icon: KeyRound },
-      { name: "Zero-Trust", icon: Lock },
-      { name: "Red Team", icon: Bug },
+      { name: "CAV Cybersecurity", icon: Radar },
+      { name: "Threat Monitoring", icon: ShieldCheck },
+      { name: "Biometric Auth", icon: KeyRound },
+      { name: "Data Security", icon: Lock },
+      { name: "Real-Time Alerts", icon: Bell },
     ],
   },
+];
+
+const SKILL_STRIPS: Array<[string, string[], string]> = [
+  [
+    "Languages",
+    ["Python", "TypeScript", "Java", "Go", "Rust", "C/C++", "SQL", "MATLAB", "Swift", "HTML/CSS"],
+    "var(--thread)",
+  ],
+  [
+    "Frameworks",
+    ["React", "TanStack", "FastAPI", "Firebase", "Gin/Gorm", "Streamlit", "Vite", "Tailwind"],
+    "var(--accent-violet)",
+  ],
+  [
+    "Cloud & Tools",
+    ["AWS", "CDK", "Docker", "Kubernetes", "Vercel", "GitHub Actions", "CloudWatch", "SageMaker"],
+    "var(--accent-teal)",
+  ],
 ];
 
 // Pentagon around center (300,300) at radius 198
@@ -136,7 +153,7 @@ export function Skills() {
   const [boardSize, setBoardSize] = useState(600);
 
   return (
-    <Section id="skills" eyebrow="04 · Toolkit">
+    <Section id="skills" eyebrow="06 · Toolkit">
       <SectionHeading
         index="// skill constellation"
         title="A map of how the"
@@ -310,7 +327,80 @@ export function Skills() {
           </div>
         </Reveal>
       </div>
+
+      <Reveal className="mt-8" delay={0.15}>
+        <div className="hairline rounded-2xl bg-card/30 p-5 backdrop-blur md:p-6">
+          <div className="mb-5 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <div>
+              <div className="mono text-[10px] uppercase tracking-[0.3em] text-thread">
+                Stack index
+              </div>
+              <p className="mt-1 text-sm text-muted-foreground">
+                A searchable, low-drama index for the tools that support the deeper clusters above.
+              </p>
+            </div>
+            <span className="mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+              practical stack
+            </span>
+          </div>
+          <div className="space-y-3">
+            {SKILL_STRIPS.map(([label, items, accent], i) => (
+              <MarqueeRow
+                key={label}
+                label={label}
+                items={items}
+                accent={accent}
+                reverse={i % 2 === 1}
+              />
+            ))}
+          </div>
+        </div>
+      </Reveal>
     </Section>
+  );
+}
+
+function MarqueeRow({
+  label,
+  items,
+  accent,
+  reverse,
+}: {
+  label: string;
+  items: string[];
+  accent: string;
+  reverse?: boolean;
+}) {
+  return (
+    <div className="flex items-center gap-3">
+      <div
+        className="mono w-[78px] shrink-0 text-[9px] uppercase tracking-[0.22em] md:w-[104px]"
+        style={{ color: accent }}
+      >
+        {label}
+      </div>
+      <div className="mask-fade-x relative flex-1 overflow-hidden py-0.5">
+        <div
+          className={cn(
+            "flex w-max items-center gap-2",
+            reverse ? "animate-marquee-reverse" : "animate-marquee",
+          )}
+        >
+          {[...items, ...items, ...items, ...items].map((item, i) => (
+            <span
+              key={`${item}-${i}`}
+              className="mono inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border/80 bg-card/60 px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors"
+            >
+              <span
+                className="h-1 w-1 shrink-0 rounded-full"
+                style={{ backgroundColor: accent, opacity: 0.7 }}
+              />
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 

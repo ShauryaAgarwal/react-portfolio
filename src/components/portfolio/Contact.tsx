@@ -34,30 +34,30 @@ export function Contact() {
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
   return (
-    <Section id="contact" eyebrow="07 · Reach out">
+    <Section id="contact" eyebrow="08 · Reach out">
       <SectionHeading
-        index="// silk terminates here"
+        index="// contact"
         title="Let's trade"
         italic="notes."
-        caption="Hiring, collaboration, research, or just a hello — the inbox is open."
+        caption="Hiring, collaboration, research, or a focused technical conversation."
       />
 
       <div className="grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-5">
           <div className="space-y-6">
             <p className="text-pretty text-lg leading-relaxed text-muted-foreground">
-              I read everything. Tell me what you're building, what you're stuck on, or what you'd
-              like to make true together.
+              Send the concrete version: what you're building, what role you have in mind, or what
+              kind of technical conversation would be useful.
             </p>
             <div className="hairline rounded-xl bg-card/30 p-5">
               <div className="mono mb-2 text-[11px] uppercase tracking-[0.25em] text-thread">
                 Direct
               </div>
               <a
-                href="mailto:hello@example.com"
+                href="mailto:shaurya5525@gmail.com"
                 className="font-serif text-2xl text-foreground hover:text-thread"
               >
-                hello@example.com
+                shaurya5525@gmail.com
               </a>
             </div>
           </div>
@@ -97,7 +97,7 @@ export function Contact() {
             </Field>
             <div className="flex items-center justify-between pt-2">
               <div className="mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                Encrypted in transit · stored privately
+                Used only so I can reply
               </div>
               <button
                 type="submit"

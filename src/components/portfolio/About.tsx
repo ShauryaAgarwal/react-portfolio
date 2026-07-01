@@ -1,28 +1,44 @@
 import { Section, SectionHeading, Reveal, MonoTag } from "./primitives";
-import heroImg from "@/assets/hero-portrait.jpg";
-import { Compass, Layers3, ShieldCheck, Sparkles } from "lucide-react";
+import aboutImg from "@/assets/about-portrait-1.jpg";
+import { Brain, BriefcaseBusiness, GraduationCap, ShieldCheck } from "lucide-react";
 
 const FACTS: Array<[string, string]> = [
-  ["Role", "Software Engineer"],
-  ["Domains", "AI · Data · Security · Fullstack"],
-  ["Studying", "MS CS · Georgia Tech"],
-  ["Focus", "ML · CV · Intelligence · Devices"],
+  ["Role", "SDE · AWS"],
+  ["School", "MS CS · Georgia Tech"],
+  ["Focus", "ML / CV / Security"],
+  ["Range", "Cloud / Data / Full-stack"],
   ["Based", "United States"],
-  ["Status", "Open to conversations"],
+  ["Open", "Good technical conversations"],
 ];
 
-const PRINCIPLES: Array<{ icon: typeof Compass; title: string; body: string }> = [
-  { icon: Compass, title: "Bias to clarity", body: "Name the problem before naming the tool." },
-  { icon: Layers3, title: "Earn the abstraction", body: "Every layer pays rent in legibility." },
-  { icon: ShieldCheck, title: "Safety is a feature", body: "Threat model the happy path too." },
-  { icon: Sparkles, title: "Finish the seams", body: "The last 10% is where the craft shows." },
+const SIGNALS: Array<{ icon: typeof Brain; title: string; body: string }> = [
+  {
+    icon: BriefcaseBusiness,
+    title: "Production judgment",
+    body: "I care about what survives deployment: reliability, ownership, and maintainability.",
+  },
+  {
+    icon: Brain,
+    title: "Applied intelligence",
+    body: "My AI/ML interest is strongest when models meet real systems, users, and constraints.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Security awareness",
+    body: "I like systems that account for failure modes instead of assuming the happy path.",
+  },
+  {
+    icon: GraduationCap,
+    title: "Creative range",
+    body: "Music, design, and research keep me attentive to taste, structure, and ambiguity.",
+  },
 ];
 
 const NOW = [
-  "Shipping AI features",
-  "Researching CV / Intelligence",
-  "Reading distributed systems",
-  "Lifting on Fridays",
+  "Building at AWS",
+  "MS CS · Machine Learning",
+  "Computer vision systems",
+  "Security-minded engineering",
 ];
 
 export function About() {
@@ -35,26 +51,25 @@ export function About() {
         caption="Engineer by trade, researcher by habit, student by choice."
       />
 
-      <div className="grid gap-10 md:grid-cols-12 md:gap-12">
-        {/* Portrait + ID card */}
-        <Reveal className="md:col-span-5">
-          <div className="space-y-5">
+      <div className="grid items-stretch gap-10 md:grid-cols-12 md:gap-12">
+        <Reveal className="md:col-span-5 md:flex">
+          <div className="flex w-full flex-col gap-5">
             <div className="hairline relative overflow-hidden rounded-2xl bg-card/40 p-2 backdrop-blur">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl">
                 <img
-                  src={heroImg}
-                  alt="Portrait placeholder"
-                  width={640}
-                  height={800}
-                  className="h-full w-full object-cover object-[60%_center]"
+                  src={aboutImg}
+                  alt="Shaurya Agarwal at Georgia Tech graduation"
+                  width={900}
+                  height={1200}
+                  className="h-full w-full object-cover object-[52%_center]"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
                 <div className="mono absolute left-3 top-3 rounded-full border border-thread/40 bg-background/70 px-2 py-1 text-[9px] uppercase tracking-[0.25em] text-thread">
-                  Portrait · placeholder
+                  Georgia Tech
                 </div>
                 <div className="mono absolute bottom-3 left-3 right-3 flex items-center justify-between text-[9px] uppercase tracking-[0.3em]">
-                  <span className="text-muted-foreground">0x · self</span>
-                  <span className="text-thread">ATL · USA</span>
+                  <span className="text-muted-foreground">B.S. CS</span>
+                  <span className="text-thread">Atlanta, GA</span>
                 </div>
               </div>
             </div>
@@ -62,7 +77,7 @@ export function About() {
             <div className="hairline rounded-2xl bg-card/40 p-5 backdrop-blur">
               <div className="mb-3 flex items-center justify-between">
                 <div className="mono text-[10px] uppercase tracking-[0.3em] text-thread">
-                  ID · 0x01
+                  Snapshot
                 </div>
                 <span className="mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                   profile
@@ -85,9 +100,8 @@ export function About() {
           </div>
         </Reveal>
 
-        {/* Lead narrative */}
-        <Reveal className="md:col-span-7" delay={0.1}>
-          <div className="space-y-7">
+        <Reveal className="md:col-span-7 md:flex" delay={0.1}>
+          <div className="flex w-full flex-col space-y-7">
             <p className="text-balance font-serif text-3xl leading-[1.2] text-foreground md:text-[34px]">
               I build software that{" "}
               <span className="serif-italic text-thread">earns its complexity</span> — systems that
@@ -97,25 +111,20 @@ export function About() {
 
             <div className="space-y-5 text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">
               <p>
-                Day to day, I move across the stack: training and shipping models, hardening
-                services, designing data flows, and rebuilding the UI layer when it gets in the way.
-                The throughline is the same — make complex systems feel obvious.
+                Day to day, I move across cloud services, data workflows, applied computer vision,
+                and security-sensitive systems. The throughline is practical: make hard systems
+                understandable enough to trust and maintain.
               </p>
               <p>
-                Nights and weekends, I'm a CS grad student at{" "}
-                <span className="text-foreground">Georgia Tech</span> digging into machine learning,
-                computer vision, intelligence, and the devices they run on — the seam where models
-                meet the physical world.
+                Outside work, I am pursuing an M.S. in Computer Science at{" "}
+                <span className="text-foreground">Georgia Tech</span>, focused on machine learning
+                and the places where intelligent systems meet the physical world.
               </p>
             </div>
 
-            <blockquote className="relative border-l border-thread/50 pl-5 font-serif text-xl italic leading-snug text-foreground/90 md:text-2xl">
-              "Good engineering is a quiet act of empathy stretched over time."
-            </blockquote>
-
             <div>
               <div className="mono mb-3 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                Now · this season
+                Current focus
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {NOW.map((n) => (
@@ -126,18 +135,17 @@ export function About() {
               </div>
             </div>
 
-            {/* Principles — fills bottom-right and balances the ID card on the left */}
-            <div className="hairline rounded-2xl bg-card/40 p-5 backdrop-blur">
+            <div className="hairline mt-auto rounded-2xl bg-card/40 p-5 backdrop-blur">
               <div className="mb-4 flex items-center justify-between">
                 <div className="mono text-[10px] uppercase tracking-[0.3em] text-thread">
-                  Operating · principles
+                  What I bring
                 </div>
                 <span className="mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                  0x · craft
+                  signals
                 </span>
               </div>
               <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {PRINCIPLES.map(({ icon: Icon, title, body }) => (
+                {SIGNALS.map(({ icon: Icon, title, body }) => (
                   <li
                     key={title}
                     className="group/p flex gap-3 rounded-lg border border-border/50 bg-background/40 p-3 transition-colors hover:border-thread/40"

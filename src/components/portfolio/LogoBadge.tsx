@@ -1,16 +1,18 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Placeholder logo slot — renders a monogram inside a hairline ring.
- * Swap to real <img src=".../logo.svg" /> later without changing layout.
+ * Logo slot for schools and companies. Falls back to a compact monogram when
+ * a source image is not available yet.
  */
 export function LogoBadge({
   label,
+  src,
   accent = "var(--thread)",
   size = "md",
   className,
 }: {
   label: string;
+  src?: string;
   accent?: string;
   size?: "sm" | "md" | "lg" | "xl";
   className?: string;
@@ -25,9 +27,9 @@ export function LogoBadge({
 
   const sizeCls =
     size === "xl"
-      ? "h-20 w-20 text-lg"
+      ? "h-[72px] w-[72px] text-lg"
       : size === "lg"
-        ? "h-16 w-16 text-base"
+        ? "h-14 w-14 text-base"
         : size === "sm"
           ? "h-10 w-10 text-[10px]"
           : "h-12 w-12 text-sm";
@@ -35,22 +37,26 @@ export function LogoBadge({
   return (
     <div
       className={cn(
-        "relative flex shrink-0 items-center justify-center rounded-full border bg-background/60 backdrop-blur",
+        "relative flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border bg-background/70 backdrop-blur",
         sizeCls,
         className,
       )}
       style={{
-        borderColor: `${accent}55`,
-        boxShadow: `inset 0 0 0 1px ${accent}10, 0 0 14px ${accent}22`,
+        borderColor: "oklch(0.78 0.11 75 / 32%)",
+        boxShadow: `0 0 10px ${accent}12`,
       }}
       aria-label={label}
       title={label}
     >
-      <span className="mono font-medium tracking-[0.1em]" style={{ color: accent }}>
-        {initials || "·"}
-      </span>
+      {src ? (
+        <img src={src} alt="" aria-hidden loading="lazy" className="h-full w-full object-cover" />
+      ) : (
+        <span className="mono font-medium tracking-[0.1em]" style={{ color: accent }}>
+          {initials || "-"}
+        </span>
+      )}
       <span
-        className="pointer-events-none absolute -inset-px rounded-full opacity-50"
+        className="pointer-events-none absolute -inset-px rounded-2xl opacity-20"
         style={{
           background: `conic-gradient(from 140deg, transparent, ${accent}30, transparent 60%)`,
           maskImage: "radial-gradient(circle, transparent 58%, black 60%, black 100%)",

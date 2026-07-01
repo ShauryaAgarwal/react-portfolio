@@ -7,6 +7,7 @@ const SECTIONS = [
   { id: "education", label: "Education" },
   { id: "experience", label: "Work" },
   { id: "projects", label: "Projects" },
+  { id: "research", label: "Research" },
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ];
@@ -44,7 +45,7 @@ export function Nav() {
         <div className="glass flex items-center gap-1 rounded-full px-2 py-2 shadow-elegant">
           <button
             onClick={() => go("hero")}
-            className="mono group/dot cursor-pointer rounded-full px-3 py-1.5 text-[11px] uppercase tracking-[0.2em] text-foreground transition-all hover:text-thread"
+            className="mono group/dot cursor-pointer rounded-full px-3 py-1.5 text-[11px] uppercase tracking-[0.2em] text-foreground transition-all hover:text-thread focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             aria-label="Top"
           >
             <span className="inline-block transition-transform duration-500 group-hover/dot:rotate-180">
@@ -57,7 +58,7 @@ export function Nav() {
               key={s.id}
               onClick={() => go(s.id)}
               className={cn(
-                "mono group/nav relative cursor-pointer rounded-full px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] transition-all duration-300",
+                "mono group/nav relative cursor-pointer rounded-full px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
                 active === s.id
                   ? "text-thread"
                   : "text-muted-foreground hover:bg-thread/5 hover:text-foreground",
@@ -81,13 +82,13 @@ export function Nav() {
         <div className="glass flex items-center justify-between rounded-full px-4 py-3 shadow-elegant">
           <button
             onClick={() => go("hero")}
-            className="mono text-[11px] uppercase tracking-[0.2em] text-thread"
+            className="mono rounded-md text-[11px] uppercase tracking-[0.2em] text-thread focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           >
             Portfolio
           </button>
           <button
             onClick={() => setOpen((o) => !o)}
-            className="mono text-[11px] uppercase tracking-[0.2em] text-foreground"
+            className="mono rounded-md text-[11px] uppercase tracking-[0.2em] text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             aria-label="Toggle menu"
           >
             {open ? "Close" : "Menu"}
@@ -101,7 +102,7 @@ export function Nav() {
                   <button
                     onClick={() => go(s.id)}
                     className={cn(
-                      "mono w-full rounded-lg px-3 py-3 text-left text-xs uppercase tracking-[0.2em]",
+                      "mono w-full rounded-lg px-3 py-3 text-left text-xs uppercase tracking-[0.2em] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
                       active === s.id ? "bg-thread/10 text-thread" : "text-muted-foreground",
                     )}
                   >

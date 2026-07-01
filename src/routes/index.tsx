@@ -4,6 +4,7 @@ import { Hero } from "@/components/portfolio/Hero";
 import { About } from "@/components/portfolio/About";
 import { Experience } from "@/components/portfolio/Experience";
 import { Projects } from "@/components/portfolio/Projects";
+import { Research } from "@/components/portfolio/Research";
 import { Skills } from "@/components/portfolio/Skills";
 import { Education } from "@/components/portfolio/Education";
 import { Links } from "@/components/portfolio/Links";
@@ -15,20 +16,20 @@ import { Toaster } from "@/components/ui/sonner";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Portfolio — Software Engineer & Georgia Tech CS Grad Student" },
+      { title: "Shaurya Agarwal - Software Engineer & Georgia Tech CS Grad Student" },
       {
         name: "description",
         content:
-          "A full-time software engineer (AI / Data / Security / Fullstack) and Georgia Tech CS grad student. Selected work, experience, research, and contact.",
+          "Software engineer at AWS and Georgia Tech CS graduate student. Selected work across cloud infrastructure, AI/ML, security, and full-stack systems.",
       },
       {
         property: "og:title",
-        content: "Portfolio — Software Engineer & Georgia Tech CS Grad Student",
+        content: "Shaurya Agarwal - Software Engineer & Georgia Tech CS Grad Student",
       },
       {
         property: "og:description",
         content:
-          "Selected work across AI, data, security, and full-stack engineering. Research interests in ML, CV, intelligence, and devices.",
+          "Selected work across AI, cloud infrastructure, security, and full-stack engineering.",
       },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -46,6 +47,7 @@ function Index() {
       <Education />
       <Experience />
       <Projects />
+      <Research />
       <Skills />
       <Links />
       <Contact />
